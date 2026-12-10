@@ -1,0 +1,24 @@
+/* =========================================================
+   BOTÃO FLUTUANTE DO WHATSAPP
+   ========================================================= */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 30;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--gradiente-ouro);
+  color: var(--grafite);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, .6);
+  transition: transform .25s;
+}
+.whatsapp-flutuante:hover { transform: scale(1.08); color: var(--grafite); }
+
+@media (max-width: 639px) {
+  .whatsapp-flutuante { right: 18px; bottom: 18px; width: 56px; height: 56px; }
+}

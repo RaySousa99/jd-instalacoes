@@ -1,0 +1,152 @@
+/* =========================================================
+   BASE — cores, fontes, reset, botões e utilitários
+   Mude as cores do site inteiro aqui em :root
+   ========================================================= */
+:root {
+  --grafite: #141517;
+  --grafite-2: #18191C;
+  --grafite-3: #1E2024;
+  --linha-escura: #2A2C30;
+  --creme: #EDE8E0;
+  --creme-2: #F5F1EA;
+  --creme-3: #F9F7F3;
+  --texto-claro: #F4F0E9;
+  --texto-suave: #B9B3A9;
+  --texto-cinza: #A9A49B;
+  --texto-escuro: #1B1C1F;
+  --texto-escuro-suave: #55524C;
+  --ouro: #C9A66B;
+  --ouro-claro: #E2C48F;
+  --ouro-brilho: #F3DDAE;
+  --ouro-escuro: #B08D57;
+  --gradiente-ouro: linear-gradient(135deg, var(--ouro), var(--ouro-claro));
+
+  --fonte-titulo: 'Bodoni Moda', Georgia, serif;
+  --fonte-texto: 'Manrope', system-ui, -apple-system, sans-serif;
+
+  --largura: 1240px;
+  --raio: 6px;
+  --curva: cubic-bezier(.2, .7, .2, 1);
+  --altura-header: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--altura-header) + 12px); }
+
+body {
+  margin: 0;
+  background: var(--grafite);
+  color: var(--creme);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+h1, h2, h3, p { margin: 0; }
+input, select, textarea, button { font: inherit; }
+
+a { color: var(--ouro); text-decoration: none; transition: color .25s; }
+a:hover { color: var(--ouro-claro); }
+
+:focus-visible { outline: 2px solid var(--ouro-claro); outline-offset: 3px; }
+
+.container {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.secao { padding-top: 112px; padding-bottom: 112px; }
+.secao-clara { background: var(--creme); color: var(--texto-escuro); }
+
+.secao__topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+.secao__topo p { max-width: 420px; color: var(--texto-escuro-suave); }
+
+.titulo-secao {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: clamp(36px, 4.4vw, 58px);
+  line-height: 1.05;
+}
+.titulo-secao--menor { font-size: clamp(32px, 3.6vw, 46px); margin-bottom: 28px; }
+
+.link-forte { font-weight: 600; }
+
+/* Texto dourado com brilho */
+.texto-ouro {
+  background: linear-gradient(100deg, var(--ouro-escuro) 0%, var(--ouro-brilho) 25%, var(--ouro) 50%, var(--ouro-brilho) 75%, var(--ouro-escuro) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Espaço reservado para fotos — troque por <img> */
+.foto-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(160deg, #2A2C31, #1C1D21);
+  color: #7E7A73;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  font-size: 14px;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  transition: transform .25s, box-shadow .25s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px rgba(201, 166, 107, .6); }
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .7s;
+}
+.btn:hover::after { transform: translateX(120%); }
+
+.btn--ouro { background: var(--gradiente-ouro); color: var(--grafite); }
+.btn--ouro:hover { color: var(--grafite); }
+.btn--contorno { background: transparent; border: 1px solid #4A4C50; color: var(--creme); font-weight: 600; }
+.btn--contorno:hover { color: var(--creme); }
+.btn--escuro { background: var(--grafite); color: var(--creme); }
+.btn--pequeno { padding: 10px 22px; font-size: 14px; }
+.btn--grande { padding: 17px 32px; min-height: 52px; font-size: 16px; }
+
+/* Ponto que pulsa */
+.ponto-pulso {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ouro);
+}
+.ponto-pulso--verde { background: #7BC48A; }

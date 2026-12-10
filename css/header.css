@@ -1,0 +1,100 @@
+/* =========================================================
+   CABEÇALHO E MENU (computador, tablet e celular)
+   ========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(20, 21, 23, .78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(201, 166, 107, .18);
+}
+
+.header__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--altura-header);
+}
+
+.logo { display: flex; align-items: baseline; gap: 10px; color: var(--creme); min-width: 0; }
+.logo:hover { color: var(--creme); }
+.logo__sigla { font-family: var(--fonte-titulo); font-size: 32px; letter-spacing: 1px; line-height: 1; }
+.logo__nome { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--texto-cinza); white-space: nowrap; }
+
+/* Menu de computador */
+.nav { display: flex; align-items: center; gap: 32px; font-size: 14px; font-weight: 500; }
+.nav__link { position: relative; padding: 6px 0; color: #CFC9BF; }
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--ouro);
+  transform: scaleX(0);
+  transition: transform .35s;
+}
+.nav__link:hover { color: var(--texto-claro); }
+.nav__link:hover::after { transform: scaleX(1); }
+
+.header__acoes { display: none; align-items: center; gap: 12px; }
+
+/* Botão hambúrguer */
+.hamburguer {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 166, 107, .4);
+  background: rgba(201, 166, 107, .08);
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+}
+.hamburguer i { display: block; width: 22px; height: 2px; background: var(--creme); transition: transform .35s, opacity .25s; }
+.hamburguer.aberto i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburguer.aberto i:nth-child(2) { opacity: 0; }
+.hamburguer.aberto i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Menu aberto (tablet e celular) */
+.menu-mobile {
+  border-top: 1px solid rgba(201, 166, 107, .18);
+  background: rgba(20, 21, 23, .97);
+  animation: descer .35s ease-out;
+}
+.menu-mobile__lista { display: flex; flex-direction: column; gap: 6px; padding-top: 28px; padding-bottom: 36px; }
+.menu-mobile__lista a { opacity: 0; animation: subir .5s ease-out forwards; }
+.menu-mobile__lista a:nth-child(1) { animation-delay: .05s; }
+.menu-mobile__lista a:nth-child(2) { animation-delay: .12s; }
+.menu-mobile__lista a:nth-child(3) { animation-delay: .19s; }
+.menu-mobile__lista a:nth-child(4) { animation-delay: .26s; }
+.menu-mobile__lista a:nth-child(5) { animation-delay: .33s; }
+.menu-mobile__lista a:nth-child(6) { animation-delay: .4s; }
+.menu-mobile__lista > a:not(.btn):not(.menu-mobile__insta) {
+  color: var(--texto-claro);
+  font-family: var(--fonte-titulo);
+  font-size: 30px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linha-escura);
+}
+.menu-mobile__cta { margin-top: 22px; padding: 16px 24px; min-height: 52px; }
+.menu-mobile__insta { margin-top: 10px; text-align: center; padding: 10px; }
+
+/* Tablet: some o menu de links, aparece o hambúrguer + botão */
+@media (max-width: 1023px) {
+  .nav { display: none; }
+  .header__acoes { display: flex; }
+}
+@media (min-width: 1024px) {
+  .menu-mobile { display: none !important; }
+}
+
+/* Celular: só logo + hambúrguer */
+@media (max-width: 639px) {
+  .header__cta-tablet, .logo__nome { display: none; }
+}

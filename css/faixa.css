@@ -1,0 +1,40 @@
+/* =========================================================
+   FAIXA — letreiro de serviços que passa sem parar
+   ========================================================= */
+.faixa {
+  overflow: hidden;
+  padding: 22px 0;
+  background: var(--grafite-2);
+  border-top: 1px solid rgba(201, 166, 107, .2);
+  border-bottom: 1px solid rgba(201, 166, 107, .2);
+}
+
+.faixa__trilho {
+  display: flex;
+  width: max-content;
+  animation: letreiro 32s linear infinite;
+}
+.faixa:hover .faixa__trilho { animation-play-state: paused; }
+
+.faixa__trilho span {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+  font-family: var(--fonte-titulo);
+  font-size: 28px;
+  font-style: italic;
+  color: #CFC9BF;
+  white-space: nowrap;
+}
+.faixa__trilho span::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--ouro);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 639px) {
+  .faixa__trilho span { font-size: 22px; gap: 24px; padding-right: 24px; }
+}

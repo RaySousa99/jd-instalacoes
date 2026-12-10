@@ -1,0 +1,31 @@
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.footer { background: #0F1012; border-top: 1px solid rgba(201, 166, 107, .18); }
+
+.footer__topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: 56px;
+  padding-bottom: 28px;
+}
+.footer__marca { flex: 1 1 280px; min-width: 0; }
+.footer__marca .logo__sigla { font-size: 40px; }
+.footer__marca p { margin-top: 12px; color: var(--texto-cinza); font-size: 15px; max-width: 26em; }
+
+.footer__links { display: flex; flex-wrap: wrap; gap: 14px 32px; font-size: 14px; align-content: start; }
+
+.footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  padding-bottom: 32px;
+  border-top: 1px solid #23252A;
+  font-size: 13px;
+  color: #8C877F;
+}
+.footer__credito { color: var(--ouro-claro); font-weight: 600; }

@@ -1,0 +1,38 @@
+/* =========================================================
+   PORTFÓLIO — fotos das obras com legenda ao passar o mouse
+   ========================================================= */
+.portfolio__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.obra {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--raio);
+}
+.obra > img,
+.obra > .foto-placeholder { transition: transform .8s var(--curva); }
+.obra > img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.obra:hover > img,
+.obra:hover > .foto-placeholder { transform: scale(1.06); }
+
+.obra__legenda {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 22px;
+  background: linear-gradient(transparent, rgba(20, 21, 23, .9));
+  transform: translateY(40%);
+  opacity: 0;
+  transition: all .45s;
+}
+.obra:hover .obra__legenda { transform: none; opacity: 1; }
+.obra__legenda strong { display: block; color: var(--texto-claro); font-size: 17px; }
+.obra__legenda span { font-size: 14px; color: #CFC9BF; }
+
+/* Em telas de toque não existe "passar o mouse": legenda sempre visível */
+@media (hover: none) {
+  .obra__legenda { transform: none; opacity: 1; }
+}
