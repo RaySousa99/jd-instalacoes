@@ -5,6 +5,21 @@ Instagram: [@jdinstalacoes.profissionais](https://instagram.com/jdinstalacoes.pr
 
 Desenvolvido por [Ray Sousa](https://raysousa.com.br/).
 
+**Ver o site:** https://raysousa99.github.io/jd-instalacoes/
+
+![Site da JD Instalações no computador e no celular](assets/preview/capa.webp)
+
+| Serviços e orçamento | Menu no celular |
+|---|---|
+| ![Seção de serviços e formulário de orçamento](assets/preview/secoes.webp) | ![Menu em tela cheia no celular](assets/preview/mobile.webp) |
+
+## Destaques
+
+- Visual grafite e dourado com animações de entrada, letreiro de serviços e seções que aparecem ao rolar
+- Menu próprio para computador, tablet e celular, com botão flutuante do WhatsApp
+- Formulário de orçamento com escolha de serviços que abre o WhatsApp com a mensagem pronta
+- Acessível (teclado, foco visível, textos alternativos) e respeita "reduzir movimento"
+
 ## Como abrir
 
 É um site estático (HTML, CSS e JavaScript puros, sem instalar nada).
@@ -34,7 +49,8 @@ jd-instalacoes/
 │   ├── animacoes.js      ← revela seções ao rolar + ano do rodapé
 │   └── contato.js        ← chips de serviço e envio do formulário para o WhatsApp
 └── assets/
-    └── img/              ← fotos das obras
+    ├── img/              ← fotos das obras
+    └── preview/          ← imagens de apresentação deste README
 ```
 
 ## Menu por tamanho de tela
